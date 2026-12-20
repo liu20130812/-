@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘皓宇 · 快门与回车</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap">
+<style>
+:root{
+  --ink:#090b0b;
+  --ink-2:#0f1313;
+  --paper:#f1f4f1;
+  --muted:#8a918d;
+  --line:rgba(241,244,241,.13);
+  --accent:#5fd3a5;
+  --accent-soft:#a7ecc9;
+  --warm:#f0c04a;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-weight:300;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#04120c}
+
+.grain{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.vig{position:fixed;inset:0;z-index:899;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 48%,rgba(0,0,0,.5) 100%)}
+
+.wrap{width:min(1240px,90vw);margin:0 auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:400}
+
+/* nav */
+header{position:sticky;top:0;z-index:800;backdrop-filter:blur(14px);background:rgba(9,11,11,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.16em}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--muted)}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{position:relative;font-size:13px;letter-spacing:.12em;color:#c9cfcb;padding:4px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .35s}
+.nav-links a:hover{color:#fff}
+.nav-links a:hover::after{width:100%}
+.nav-links em{font-family:var(--mono);font-size:9px;font-style:normal;color:#6b736f;margin-left:6px;letter-spacing:.16em}
+@media(max-width:760px){.nav{height:56px}.nav-links{gap:14px}.nav-links em{display:none}
+ .nav-links a{font-size:11.5px;letter-spacing:.06em}.brand b{font-size:15px;letter-spacing:.08em}.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BJ0RbDCfWo7Rs7x99V9cunCin4b");
+  background-size:cover;background-position:center 58%;transform:scale(1.05);filter:saturate(1.1) contrast(1.06) brightness(.95);
+  animation:drift 30s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.05) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-1.2%,-1%,0)}}
+.hero-bg::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(75% 65% at 8% 78%,rgba(5,8,7,.88) 0%,rgba(5,8,7,.45) 48%,rgba(5,8,7,0) 76%),
+             linear-gradient(180deg,rgba(9,11,11,.92) 0%,rgba(9,11,11,.22) 34%,rgba(9,11,11,.55) 62%,rgba(9,11,11,.88) 84%,var(--ink) 100%)}
+.hero-inner{position:relative;z-index:2;width:min(1240px,90vw);margin:0 auto;padding:96px 0 46px}
+.hero-tag{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:24px}
+.hero-tag .mono{color:#cfd8d2;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(95,211,165,.18);animation:blink 2.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(58px,11vw,150px);line-height:.94;letter-spacing:.02em;text-shadow:0 20px 60px rgba(0,0,0,.55)}
+.hero h1 small{display:block;font-family:var(--mono);font-weight:400;font-size:clamp(10px,1.1vw,13px);letter-spacing:.5em;color:#d3dbd5;margin-top:20px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.hero-lead{max-width:620px;margin-top:24px;font-size:clamp(14.5px,1.4vw,17.5px);color:#e0e6e1;line-height:1.95;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.hero-lead b{font-weight:500;color:#fff}
+.hero-foot{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:22px 46px;justify-content:space-between;align-items:flex-end}
+.hero-meta{display:flex;flex-wrap:wrap;gap:12px 38px}
+.hero-meta div{display:flex;flex-direction:column;gap:5px}
+.hero-meta b{font-size:13px;font-weight:400;color:#e9efea;letter-spacing:.07em}
+.hero-credit{position:absolute;right:2px;top:120px;writing-mode:vertical-rl;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:rgba(241,244,241,.55)}
+.hero-credit::after{content:"";display:block;width:1px;height:54px;margin:14px auto 0;background:rgba(241,244,241,.3)}
+@media(max-width:860px){.hero-credit{display:none}}
+.scroll-cue{display:flex;align-items:center;gap:10px}
+.scroll-cue i{display:block;width:34px;height:1px;background:var(--accent);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;inset:0;background:#fff;animation:sweep 2.4s infinite}
+@keyframes sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+@media(max-width:760px){.hero-inner{padding:92px 0 38px}}
+
+/* sections */
+section{position:relative;z-index:1}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:clamp(32px,4.5vw,56px);flex-wrap:wrap}
+.sec-title{display:flex;align-items:baseline;gap:18px}
+.sec-title h2{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.6vw,42px);letter-spacing:.06em;line-height:1.2}
+.sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.18em;padding-top:6px}
+.rule{height:1px;background:var(--line);flex:1;min-width:40px;margin-bottom:12px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.35fr .8fr;gap:clamp(34px,5.5vw,86px);align-items:start}
+.about p{font-family:var(--serif);font-weight:400;font-size:clamp(17px,1.85vw,21px);line-height:1.95;color:#dce2dd;margin-bottom:24px}
+.about p .hl{color:var(--accent-soft);font-weight:600}
+.about p em{font-style:normal;color:#f0d9a0}
+.file{border:1px solid var(--line);padding:28px 26px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent);position:relative}
+.file::before{content:"FILE 003";position:absolute;top:-9px;left:22px;background:var(--ink);padding:0 8px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--muted)}
+.file dl{display:grid;gap:15px;margin-top:6px}
+.file .row{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;padding-bottom:13px;border-bottom:1px dashed rgba(241,244,241,.1)}
+.file .row:last-child{border-bottom:0;padding-bottom:0}
+.file dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#6d736f;text-transform:uppercase}
+.file dd{font-size:14px;color:#e6ebe7;letter-spacing:.06em}
+.file dd small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.related{margin-top:20px;border:1px solid rgba(95,211,165,.35);background:rgba(95,211,165,.06);padding:20px 22px}
+.related .mono{color:#8fd9ba}
+.related a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0 0;font-size:14px;color:#eef5f0;letter-spacing:.05em;transition:color .3s}
+.related a span{font-family:var(--mono);font-size:11px;color:#8fd9ba;letter-spacing:.04em}
+.related a:hover{color:var(--accent)}
+.related a + a{border-top:1px solid rgba(241,244,241,.09);margin-top:8px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+
+/* works */
+.works-sec{background:linear-gradient(180deg,var(--ink) 0%,#0c1110 50%,var(--ink) 100%)}
+.works-lead{max-width:640px;color:#b2bab5;font-size:15.5px;line-height:2;margin-bottom:clamp(34px,4.5vw,52px)}
+.works-lead b{color:#eef3ef;font-weight:400}
+.works{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px)}
+.work{position:relative;cursor:zoom-in}
+.w-img{position:relative;overflow:hidden;background:#141818}
+.w-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:hover .w-img img{transform:scale(1.035)}
+.w-img::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(241,244,241,.07);pointer-events:none}
+.w-cap{display:flex;justify-content:space-between;gap:14px;padding:12px 2px 0;align-items:flex-start}
+.w-cap b{font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:.06em;color:#edf2ee}
+.w-cap small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.w-no{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.14em;white-space:nowrap;padding-top:3px}
+.a43 .w-img{aspect-ratio:4/3}
+.a34 .w-img{aspect-ratio:3/4}
+.a21 .w-img{aspect-ratio:2.1/1}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s8{grid-column:span 8}.s4{grid-column:span 4}.s12{grid-column:span 12}
+@media(max-width:860px){.works{grid-template-columns:1fr;gap:26px}.s7,.s5,.s8,.s4,.s12{grid-column:span 1}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.skill{background:var(--ink-2);padding:clamp(22px,3vw,34px);min-height:270px;display:flex;flex-direction:column;transition:background .4s}
+.skill:hover{background:#121a17}
+.skill .idx{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent)}
+.skill h3{font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);font-weight:700;letter-spacing:.1em;margin:18px 0 10px}
+.skill p{font-size:13px;color:#98a09b;line-height:1.9;margin-bottom:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tags span{border:1px solid rgba(241,244,241,.16);border-radius:999px;padding:5px 12px;font-size:11px;color:#b9c2bc;letter-spacing:.06em}
+.skill:nth-child(3) .tags span{border-color:rgba(95,211,165,.32);color:#a5e3c7}
+@media(max-width:860px){.skills{grid-template-columns:1fr}}
+
+/* crew */
+.crew-lead{max-width:620px;color:#b2bab5;font-size:15.5px;line-height:2;margin-bottom:40px}
+.crew{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--ink-2);padding:clamp(22px,3vw,34px);min-height:250px;display:flex;flex-direction:column;justify-content:flex-start;transition:background .4s}
+.card:hover{background:#121a17}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:18px;border:1px solid rgba(241,244,241,.2);color:#f0f2ef}
+.card:nth-child(1) .avatar{background:rgba(95,211,165,.13);border-color:rgba(95,211,165,.45);color:#a9e8c9}
+.card:nth-child(2) .avatar{background:rgba(231,163,60,.12);border-color:rgba(231,163,60,.4);color:#f0c78a}
+.card:nth-child(3) .avatar{background:rgba(89,189,216,.12);border-color:rgba(89,189,216,.4);color:#a6e0f0}
+.rec{display:flex;align-items:center;gap:7px}
+.rec i{width:5px;height:5px;border-radius:50%;background:#e2593f;animation:blink 1.8s infinite}
+.rec span{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#757d78}
+.card h3{font-family:var(--serif);font-size:clamp(21px,2.3vw,27px);font-weight:700;letter-spacing:.1em;margin:22px 0 7px}
+.card .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+.card p{font-size:13px;color:#98a09b;line-height:1.9;margin-top:12px}
+.card .out{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:12px;color:var(--accent-soft);border-bottom:1px solid rgba(95,211,165,.4);padding-bottom:2px}
+.card .out:hover{color:#fff;border-color:#fff}
+@media(max-width:880px){.crew{grid-template-columns:1fr}}
+
+/* marquee + footer */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:15px 0;background:#0b100e}
+.marquee-track{display:flex;gap:42px;white-space:nowrap;animation:slide 34s linear infinite;width:max-content}
+.marquee-track span{font-family:var(--serif);font-size:14.5px;letter-spacing:.28em;color:#6d7671}
+.marquee-track span.br{color:var(--accent)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+footer{padding:clamp(56px,8vw,96px) 0 38px;border-top:1px solid var(--line)}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot-name{font-family:var(--serif);font-weight:900;font-size:clamp(42px,8.5vw,116px);line-height:.9;letter-spacing:.02em;color:#1b2220}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:13px;color:#a3aaa5;letter-spacing:.08em}
+.foot-links a{color:#bfe6d4;border-bottom:1px solid rgba(95,211,165,.35);padding-bottom:2px}
+.foot-links a:hover{color:#fff;border-color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:950;display:flex;align-items:center;justify-content:center;background:rgba(5,7,6,.94);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .35s;padding:5vh 5vw}
+.lb.on{opacity:1;pointer-events:auto}
+.lb figure{max-width:min(1000px,92vw);max-height:90vh;display:flex;flex-direction:column;gap:14px;transform:scale(.97);transition:transform .4s}
+.lb.on figure{transform:scale(1)}
+.lb img{max-height:76vh;max-width:100%;width:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb figcaption{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.lb figcaption b{font-family:var(--serif);font-size:15px;letter-spacing:.08em;font-weight:600}
+.lb figcaption span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.lb-close{position:absolute;top:22px;right:26px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:#c8cec9;border:1px solid var(--line);padding:8px 14px;cursor:pointer;background:none}
+.lb-close:hover{color:#fff;border-color:var(--accent)}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}
+ .hero-bg,.marquee-track,.scroll-cue i::after,.dot,.rec i{animation:none}}
+@media(max-width:760px){.sec{padding:66px 0}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="vig"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><b>刘皓宇</b><span>LIU HAO YU</span></a>
+    <nav class="nav-links">
+      <a href="#about">关于<em>01</em></a>
+      <a href="#works">作品<em>02</em></a>
+      <a href="#skills">擅长<em>03</em></a>
+      <a href="#crew">三人组<em>04</em></a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      <span class="mono">个人档案 · 003</span>
+      <span class="mono" style="color:#5c635f">/</span>
+      <span class="mono">摄影 · 剪辑 · 信息安全</span>
+    </div>
+    <h1>刘皓宇<small>LIU&nbsp;&nbsp;HAO&nbsp;&nbsp;YU</small></h1>
+    <p class="hero-lead">
+      前半段按<b>快门</b>，后半段按<b>回车</b>。<br>
+      喜欢拍照、剪片子，也喜欢琢磨信息安全——账号、密码、设备，凡是能被翻出来的东西，他都想先弄明白怎么守住。
+    </p>
+    <div class="hero-credit">封面 · 石拱桥 · 午后</div>
+    <div class="hero-foot">
+      <div class="hero-meta">
+        <div><span class="mono">方向</span><b>摄影 / 剪辑 / 信息安全</b></div>
+        <div><span class="mono">搭档</span><b>郑业浩 · 罗文瑞</b></div>
+        <div><span class="mono">状态</span><b>一直在学</b></div>
+      </div>
+      <div class="scroll-cue"><i></i><span class="mono">向下滚动</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>PHOTOGRAPHY</span><span class="br">●</span><span>VIDEO EDIT</span><span class="br">●</span><span>信息安全</span><span class="br">●</span><span>快门与回车</span><span class="br">●</span>
+    <span>PHOTOGRAPHY</span><span class="br">●</span><span>VIDEO EDIT</span><span class="br">●</span><span>信息安全</span><span class="br">●</span><span>快门与回车</span><span class="br">●</span>
+  </div>
+</div>
+
+<!-- 01 关于 -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span class="sec-num">01</span><h2>关于</h2></div>
+      <div class="rule"></div>
+      <span class="mono">ABOUT</span>
+    </div>
+
+    <div class="about">
+      <div class="reveal">
+        <p>我叫<b class="hl">刘皓宇</b>。拍照是我最早喜欢上的事：一座石桥、一排拱洞、路边一丛开得乱七八糟的小花，只要光线站对位置，就值得停下来。</p>
+        <p>拍完还要剪。素材挑出来、节奏卡上去、颜色调顺——一个镜头留三秒还是五秒，往往要来回试十几遍。</p>
+        <p>除此之外我还喜欢<b>信息安全</b>：怎么设置一个真的不容易被猜到的密码、哪些链接不该点、手机里哪些权限根本没必要开。听起来和拍照没关系，其实都是同一件事——知道自己在面对什么。</p>
+        <p>平时和 <em>郑业浩</em>、<em>罗文瑞</em> 一起拍片，三个人凑一块儿，片子才做得完整。</p>
+      </div>
+
+      <aside class="reveal">
+        <div class="file">
+          <dl>
+            <div class="row"><dt>Name</dt><dd>刘皓宇<small>LIU HAO YU</small></dd></div>
+            <div class="row"><dt>Field</dt><dd>摄影 · 剪辑 · 信息安全<small>取景、调色、账号与隐私</small></dd></div>
+            <div class="row"><dt>Crew</dt><dd>郑业浩 / 罗文瑞<small>固定三人组</small></dd></div>
+            <div class="row"><dt>Status</dt><dd>一直在学<small>素材和笔记都存了两份</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="related">
+          <span class="mono">LINKS · 朋友的主页</span>
+          <a href="https://zhengyehao.xyz.ci" target="_blank" rel="noopener"><span>郑业浩</span>zhengyehao.xyz.ci ↗</a>
+          <a href="https://luowenrui.xyz.ci" target="_blank" rel="noopener"><span>罗文瑞</span>luowenrui.xyz.ci ↗</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- 02 作品 -->
+<section class="sec works-sec" id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span class="sec-num">02</span><h2>作品</h2></div>
+      <div class="rule"></div>
+      <span class="mono">05 FRAMES</span>
+    </div>
+
+    <p class="works-lead reveal">
+      五张，都在同一个下午拍的。天气好到不用调色，<b>点开可以看大图</b>。
+    </p>
+
+    <div class="works">
+      <figure class="work s8 a43 reveal" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WotzbHiSNoAp7zxsc1vcwe53n3c" data-title="一排水拱">
+        <div class="w-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WotzbHiSNoAp7zxsc1vcwe53n3c" alt="横跨田地的石拱桥与蓝天"></div>
+        <figcaption class="w-cap"><span><b>一排水拱</b><small>桥身的秩序感 / 广角</small></span><span class="w-no">01</span></figcaption>
+      </figure>
+
+      <figure class="work s4 a34 reveal" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BlJobgERkoAkeyxuUyucQsdQnNh" data-title="桥上那个人">
+        <div class="w-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BlJobgERkoAkeyxuUyucQsdQnNh" alt="竖构图：石桥上走过的黑色身影与远处山影"></div>
+        <figcaption class="w-cap"><span><b>桥上那个人</b><small>人当标尺 / 竖构图</small></span><span class="w-no">02</span></figcaption>
+      </figure>
+
+      <figure class="work s4 a34 reveal" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HMBnb8nLeoOYiExm5Zocbvvantg" data-title="路边的小花">
+        <div class="w-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HMBnb8nLeoOYiExm5Zocbvvantg" alt="草丛里开着白色绒花的小植物，背景虚化"></div>
+        <figcaption class="w-cap"><span><b>路边的小花</b><small>蹲下去 / 背景全糊掉</small></span><span class="w-no">03</span></figcaption>
+      </figure>
+
+      <figure class="work s8 a43 reveal" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SRgEbQoL1oqNIsxdDMjc2QAyn1e" data-title="田埂、电线与远山">
+        <div class="w-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SRgEbQoL1oqNIsxdDMjc2QAyn1e" alt="山脚下石桥、亭子与田地，天空有几道电线"></div>
+        <figcaption class="w-cap"><span><b>田埂、电线与远山</b><small>走回去时补的一张 / 顺光</small></span><span class="w-no">04</span></figcaption>
+      </figure>
+
+      <figure class="work s12 a21 reveal" data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BJ0RbDCfWo7Rs7x99V9cunCin4b" data-title="石拱桥与菜地">
+        <div class="w-img"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BJ0RbDCfWo7Rs7x99V9cunCin4b" alt="前景是菜地，中景是长长的石拱桥，一个人走在桥面上"></div>
+        <figcaption class="w-cap"><span><b>石拱桥与菜地</b><small>全是绿色和石头 / 下午四点</small></span><span class="w-no">05</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 03 擅长 -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span class="sec-num">03</span><h2>擅长</h2></div>
+      <div class="rule"></div>
+      <span class="mono">SKILLS</span>
+    </div>
+
+    <div class="skills">
+      <div class="skill reveal">
+        <span class="idx">01 / PHOTO</span>
+        <h3>摄影</h3>
+        <p>习惯先绕一圈看光，再决定站在哪。喜欢结构清楚、层次干净的画面：前景有东西，远处有人。</p>
+        <div class="tags"><span>取景</span><span>逆光</span><span>微距</span><span>竖构图</span></div>
+      </div>
+      <div class="skill reveal">
+        <span class="idx">02 / EDIT</span>
+        <h3>剪辑</h3>
+        <p>一条片子的节奏比特效重要。先卡点，再调色，最后才想字幕——顺序乱了就要重来。</p>
+        <div class="tags"><span>卡点</span><span>调色</span><span>转场</span><span>字幕</span></div>
+      </div>
+      <div class="skill reveal">
+        <span class="idx">03 / SECURITY</span>
+        <h3>信息安全</h3>
+        <p>不搞攻防，主要管好自己这一摊：密码怎么设、权限怎么关、资料怎么备份，出问题之前先把坑填上。</p>
+        <div class="tags"><span>密码管理</span><span>账号安全</span><span>隐私设置</span><span>数据备份</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 三人组 -->
+<section class="sec" id="crew" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-title"><span class="sec-num">04</span><h2>三个人</h2></div>
+      <div class="rule"></div>
+      <span class="mono">THE CREW</span>
+    </div>
+
+    <p class="crew-lead reveal">
+      一个人拍片容易停，三个人就停不下来：有人架机器，有人站到画面里，还有人在旁边说「这条可以，再来一遍」。
+    </p>
+
+    <div class="crew">
+      <div class="card reveal">
+        <div class="card-top"><div class="avatar">刘</div><div class="rec"><i></i><span>CAM A</span></div></div>
+        <div>
+          <h3>刘皓宇</h3>
+          <div class="role">拍摄 / 剪辑</div>
+          <p>本页主角。拍完自己剪，剪完顺手检查一遍素材有没有备份。</p>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><div class="avatar">郑</div><div class="rec"><i></i><span>CAM B</span></div></div>
+        <div>
+          <h3>郑业浩</h3>
+          <div class="role">掌镜 / 剪辑</div>
+          <p>固定搭档之一。光线和角度的事，问他基本都有答案。</p>
+          <a class="out" href="https://zhengyehao.xyz.ci" target="_blank" rel="noopener">他的主页 ↗</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="card-top"><div class="avatar">罗</div><div class="rec"><i></i><span>CAM C</span></div></div>
+        <div>
+          <h3>罗文瑞</h3>
+          <div class="role">取景 / 航拍</div>
+          <p>另一个固定搭档。天上的视角归他，地上的机位归我们。</p>
+          <a class="out" href="https://luowenrui.xyz.ci" target="_blank" rel="noopener">他的主页 ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-name">刘皓宇</div>
+      <div class="foot-links">
+        <span>摄影</span><span>剪辑</span><span>信息安全</span>
+        <a href="https://zhengyehao.xyz.ci" target="_blank" rel="noopener">郑业浩 ↗</a>
+        <a href="https://luowenrui.xyz.ci" target="_blank" rel="noopener">罗文瑞 ↗</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">© 2026 刘皓宇 · 快门与回车</span>
+      <span class="mono">SHOOT IT · CUT IT · BACK IT UP</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="查看大图">
+  <button class="lb-close" id="lbClose">CLOSE ✕</button>
+  <figure>
+    <img id="lbImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WotzbHiSNoAp7zxsc1vcwe53n3c" alt="刘皓宇的摄影作品">
+    <figcaption><b id="lbTitle"></b><span class="mono" id="lbNo"></span></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1,rootMargin:'0px 0px -8% 0px'});
+  items.forEach(function(el,i){ el.style.transitionDelay=(Math.min(i,6)*55)+'ms'; io.observe(el); });
+  setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); },1800);
+})();
+
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg');
+  var title=document.getElementById('lbTitle'), no=document.getElementById('lbNo');
+  function open(el){
+    img.src=el.getAttribute('data-src');
+    img.alt=el.querySelector('img').alt;
+    title.textContent=el.getAttribute('data-title');
+    no.textContent=el.querySelector('.w-no').textContent;
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  document.querySelectorAll('.work').forEach(function(el){ el.addEventListener('click',function(){open(el)}); });
+  document.getElementById('lbClose').addEventListener('click',function(e){e.stopPropagation();close();});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lb.classList.contains('on')) close(); });
+})();
+</script>
+</body>
+</html>
