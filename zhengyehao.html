@@ -201,6 +201,14 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;bac
 .card h3{font-family:var(--serif);font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:.1em;margin:26px 0 8px}
 .card .role{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
 .card p{font-size:13px;color:#9d9890;line-height:1.9;margin-top:14px;font-weight:300}
+.card-link{display:inline-flex;align-items:center;gap:7px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);width:100%;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#8f8a83;text-decoration:none;transition:color .3s}
+.card-link b{font-family:var(--sans);font-weight:400;letter-spacing:.02em;font-size:11.5px;color:#b9b4ac;transition:color .3s}
+.card-link i{font-style:normal;margin-left:auto;transition:transform .3s}
+.card-link:hover{color:var(--amber)}
+.card-link:hover b{color:#f0ece4}
+.card-link:hover i{transform:translate(2px,-2px)}
+.card-link.self{cursor:default;color:#6d6961}
+.card-link.self b{color:#8a857d}
 @media(max-width:880px){.crew{grid-template-columns:1fr}}
 
 /* ---------- 器材 ---------- */
@@ -235,7 +243,9 @@ footer{padding:clamp(60px,8vw,100px) 0 40px;border-top:1px solid var(--line);mar
 .foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
 .foot-name{font-family:var(--serif);font-weight:900;font-size:clamp(44px,9vw,120px);line-height:.9;letter-spacing:.02em;color:#1e1e21}
 .foot-links{display:flex;gap:28px;flex-wrap:wrap}
-.foot-links span{font-size:13px;color:#a9a49c;letter-spacing:.1em}
+.foot-links span,.foot-links a{font-size:13px;color:#a9a49c;letter-spacing:.1em}
+.foot-links a{text-decoration:none;border-bottom:1px solid rgba(231,163,60,.35);transition:color .3s,border-color .3s}
+.foot-links a:hover{color:var(--amber);border-color:var(--amber)}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
 
 /* ---------- 灯箱 ---------- */
@@ -440,6 +450,7 @@ footer{padding:clamp(60px,8vw,100px) 0 40px;border-top:1px solid var(--line);mar
           <h3>郑业浩</h3>
           <div class="role">掌镜 / 剪辑</div>
           <p>按下录制键的那个人。看光线、找角度、事后一帧一帧地剪，顺便也把自己拍进画面里。</p>
+          <div class="card-link self"><b>就是他本人 · 你正在看的这一页</b></div>
         </div>
       </div>
 
@@ -452,6 +463,7 @@ footer{padding:clamp(60px,8vw,100px) 0 40px;border-top:1px solid var(--line);mar
           <h3>罗文瑞</h3>
           <div class="role">固定搭档</div>
           <p>常一起出片的人。多数时候是他先开口说「这个可以拍」，然后我们就真的去拍了。</p>
+          <a class="card-link" href="https://luowenrui.xyz.ci" target="_blank" rel="noopener"><b>罗文瑞的主页</b><i>↗</i></a>
         </div>
       </div>
 
@@ -464,6 +476,7 @@ footer{padding:clamp(60px,8vw,100px) 0 40px;border-top:1px solid var(--line);mar
           <h3>刘皓宇</h3>
           <div class="role">固定搭档</div>
           <p>另一个总在镜头旁边的人。跑位、递东西、在画面外笑得最大声的那个大概就是他。</p>
+          <a class="card-link" href="https://liuhaoyu.xyz.ci" target="_blank" rel="noopener"><b>刘皓宇的主页</b><i>↗</i></a>
         </div>
       </div>
     </div>
@@ -511,11 +524,12 @@ footer{padding:clamp(60px,8vw,100px) 0 40px;border-top:1px solid var(--line);mar
     <div class="foot-top">
       <div class="foot-name">郑业浩</div>
       <div class="foot-links">
-        <span>摄影</span><span>摄像</span><span>剪辑</span><span>罗文瑞 · 刘皓宇</span>
+        <a href="https://luowenrui.xyz.ci" target="_blank" rel="noopener">罗文瑞</a>
+        <a href="https://liuhaoyu.xyz.ci" target="_blank" rel="noopener">刘皓宇</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="mono">© 2026 郑业浩 · 光影记录页 本网站由小刘和浩哥合力完成</span>
+      <span class="mono">© 2026 郑业浩 · 光影记录页</span>
       <span class="mono">MADE WITH A CAMERA AND TOO MUCH TIME</span>
     </div>
   </div>
