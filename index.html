@@ -277,6 +277,37 @@
   }
   .btn.ghost:hover{box-shadow:0 0 20px rgba(255,255,255,.12);color:#fff}
 
+  .volWrap{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:.5em .9em;border-radius:999px;
+    border:1px solid rgba(34,224,255,.2);
+    background:rgba(8,14,32,.62);
+    font-family:var(--mono);font-size:clamp(9px,2.4vw,10.5px);
+    letter-spacing:.14em;color:var(--muted);
+  }
+  .volWrap[hidden]{display:none}
+  .volWrap input[type="range"]{
+    -webkit-appearance:none;appearance:none;
+    width:clamp(58px,16vw,112px);height:3px;border-radius:999px;
+    background:linear-gradient(90deg,rgba(34,224,255,.65),rgba(255,47,176,.45));
+    outline:none;cursor:pointer;
+  }
+  .volWrap input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;
+    width:12px;height:12px;border-radius:50%;
+    background:#eafcff;border:1px solid rgba(34,224,255,.9);
+    box-shadow:0 0 12px rgba(34,224,255,.9);
+  }
+  .volWrap input[type="range"]::-moz-range-thumb{
+    width:11px;height:11px;border-radius:50%;border:1px solid rgba(34,224,255,.9);
+    background:#eafcff;box-shadow:0 0 12px rgba(34,224,255,.9);
+  }
+  @keyframes attract{
+    0%,100%{box-shadow:0 0 0 rgba(34,224,255,0)}
+    50%{box-shadow:0 0 24px rgba(34,224,255,.6);border-color:rgba(34,224,255,.8);color:#fff}
+  }
+  .btn.attract{animation:attract 1.7s ease-in-out 3}
+
   .wishCard{
     width:100%;position:relative;text-align:left;
     padding:clamp(18px,4vw,28px);
@@ -312,13 +343,26 @@
     display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
     gap:10px 14px;
   }
-  .foot .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .foot .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .foot .actions a.btn{display:inline-flex;align-items:center;text-decoration:none}
   .credit{
+    display:flex;flex-direction:column;align-items:flex-end;gap:.45em;
     font-family:var(--mono);font-size:clamp(9px,2.4vw,11px);
-    letter-spacing:.14em;color:rgba(234,246,255,.36);margin-left:auto;
+    letter-spacing:.14em;color:rgba(234,246,255,.36);
+    margin-left:auto;text-align:right;line-height:1.6;
   }
-  .credit a{color:inherit;text-decoration:none}
+  .credit a{color:inherit;text-decoration:none;transition:color .2s}
   .credit a:hover{color:rgba(34,224,255,.9)}
+  .credit .host{
+    margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+    gap:.4em;
+  }
+  .hostBadge{
+    display:inline-flex;align-items:center;gap:4px;vertical-align:middle;
+    color:rgba(234,246,255,.62);
+  }
+  .hostBadge:hover{color:var(--cyan)}
+  .hostBadge img{display:block;border-radius:3px;flex:none}
 
   /* ===== 提示条 ===== */
   .toast{
@@ -336,7 +380,8 @@
   @media (max-width:520px){
     .countdown{gap:2px}
     .unit{min-width:0;flex:1}
-    .credit{margin-left:0}
+    .credit{margin-left:0;align-items:center;text-align:center}
+    .credit .host{justify-content:center}
     .foot{justify-content:center}
   }
   @media (prefers-reduced-motion:reduce){
@@ -416,10 +461,20 @@
 
   <footer class="foot">
     <div class="actions">
-      <button class="btn ghost" id="soundBtn" type="button" aria-pressed="false">开启声音</button>
-      <button class="btn ghost" id="shareBtn" type="button">分享这个夜晚</button>
+      <button class="btn ghost" id="soundBtn" type="button" aria-pressed="false">♫ 开启音乐</button>
+      <label class="volWrap" id="volWrap" hidden>
+        <span>音量</span>
+        <input id="vol" type="range" min="0" max="100" value="55" aria-label="背景音乐音量">
+      </label>
+      <a class="btn ghost" id="homeBtn" href="https://xiaoliu.maozi.run" target="_blank" rel="noopener">我的主页</a>
     </div>
-    <span class="credit">© <span data-y="prev">2026</span> <a href="https://liuhaoyu.xyz.ci" target="_blank" rel="noopener">小刘的光影与数字空间</a></span>
+    <div class="credit">
+      <span>© <span data-y="prev">2026</span> <a href="https://xiaoliu.maozi.run" target="_blank" rel="noopener">小刘的光影与数字空间</a></span>
+      <p class="host">
+        本站由
+        <a class="hostBadge" href="https://www.maoziyun.com/r/ZTTG6YE3VTVS5D4J" target="_blank" rel="sponsored noopener"><img src="https://maoziyun.com/favicon/favicon-32x32.png" width="16" height="16" alt="" loading="lazy" decoding="async">帽子云</a> 提供加速和托管服务
+      </p>
+    </div>
   </footer>
 </div>
 
@@ -746,10 +801,12 @@
     }, 340);
   }
 
-  /* ===== 声音（默认关闭，点击后启用，WebAudio 合成，无需音频文件） ===== */
+  /* ===== 声音：默认关闭，点一下按钮才响（浏览器不允许自动播放） ===== */
   var actx = null;
   var soundOn = false;
   var soundBtn = document.getElementById("soundBtn");
+  var volWrap = document.getElementById("volWrap");
+  var volEl = document.getElementById("vol");
 
   function ensureAudio() {
     if (actx) return actx;
@@ -796,24 +853,366 @@
     tone(1567.98, 1.0, 2.0, "sine", 0.035);
   }
 
+  /* ===== 背景音乐：新年欢快版（C 大调 I–IV–V–I，八音盒旋律 + 轻鼓点） ===== */
+  var BPM = 120;
+  var BEAT = 60 / BPM;
+  var STEP = BEAT / 2;
+  /* 每和弦 4 拍；melody 是八分音符的旋律动机，0 表示休止 */
+  var CHORDS = [
+    { bass: 130.81, notes: [261.63, 329.63, 392.00], melody: [659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25, 0] },      /* C  */
+    { bass: 174.61, notes: [349.23, 440.00, 523.25], melody: [698.46, 880.00, 1046.50, 880.00, 698.46, 659.25, 587.33, 0] },      /* F  */
+    { bass: 196.00, notes: [392.00, 493.88, 587.33], melody: [587.33, 783.99, 987.77, 783.99, 587.33, 523.25, 493.88, 0] },      /* G  */
+    { bass: 130.81, notes: [523.25, 659.25, 783.99], melody: [1046.50, 783.99, 659.25, 783.99, 1046.50, 0, 783.99, 0] }        /* C' */
+  ];
+  var BELLS = [1046.50, 1318.51, 1567.98];
+  var musicTimer = null;
+  var nextStepTime = 0;
+  var stepIndex = 0;
+  var masterGain = null;
+  var musicBusReady = false;
+  var noiseBuf = null;
+  var echoSend = null;
+
+  function musicVolume() {
+    var raw = parseInt(volEl.value, 10);
+    if (isNaN(raw)) raw = 55;
+    var v = Math.max(0, Math.min(100, raw));
+    return v / 100;
+  }
+
+  function buildMusicBus() {
+    if (!actx || musicBusReady) return;
+    masterGain = actx.createGain();
+    masterGain.gain.value = 0.0001;
+    var comp = actx.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
+    comp.attack.value = 0.01;
+    comp.release.value = 0.25;
+    masterGain.connect(comp);
+    comp.connect(actx.destination);
+
+    /* 旋律的空气感回声：八分音符的一点拖尾 */
+    echoSend = actx.createGain();
+    var delay = actx.createDelay(1.0);
+    delay.delayTime.value = STEP * 1.5;
+    var fb = actx.createGain();
+    fb.gain.value = 0.22;
+    var wet = actx.createGain();
+    wet.gain.value = 0.26;
+    echoSend.connect(delay);
+    delay.connect(fb);
+    fb.connect(delay);
+    delay.connect(wet);
+    wet.connect(masterGain);
+
+    /* 极轻的空气声 */
+    var len = Math.floor(actx.sampleRate * 2);
+    noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+    var data = noiseBuf.getChannelData(0);
+    for (var i = 0; i < len; i++) { data[i] = Math.random() * 2 - 1; }
+    var noise = actx.createBufferSource();
+    noise.buffer = noiseBuf;
+    noise.loop = true;
+    var bp = actx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1400;
+    bp.Q.value = 0.5;
+    var ng = actx.createGain();
+    ng.gain.value = 0.007;
+    var lfo = actx.createOscillator();
+    var lfoGain = actx.createGain();
+    lfo.frequency.value = 0.07;
+    lfoGain.gain.value = 0.004;
+    lfo.connect(lfoGain);
+    lfoGain.connect(ng.gain);
+    lfo.start();
+    noise.connect(bp);
+    bp.connect(ng);
+    ng.connect(masterGain);
+    noise.start();
+
+    musicBusReady = true;
+  }
+
+  /* 柔和铺底和弦 */
+  function playPad(chord, when, dur) {
+    var g = actx.createGain();
+    var lp = actx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 1650;
+    lp.Q.value = 0.2;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.052, when + 0.45);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    g.connect(lp);
+    lp.connect(masterGain);
+    for (var i = 0; i < chord.notes.length; i++) {
+      var o = actx.createOscillator();
+      o.type = i === 2 ? "sine" : "triangle";
+      o.frequency.value = chord.notes[i];
+      o.detune.value = (i - 1) * 5;
+      o.connect(g);
+      o.start(when);
+      o.stop(when + dur + 0.06);
+    }
+  }
+
+  /* 短促、有推进感的低音 */
+  function playBass(f, when) {
+    var o = actx.createOscillator();
+    var g = actx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(f, when);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.085, when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.34);
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(when);
+    o.stop(when + 0.38);
+  }
+
+  /* 中音区琶音铺底 */
+  function playPluck(f, when, vol) {
+    var o = actx.createOscillator();
+    var g = actx.createGain();
+    var lp = actx.createBiquadFilter();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(f, when);
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(2200, when);
+    lp.frequency.exponentialRampToValueAtTime(900, when + 0.26);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.27);
+    o.connect(lp);
+    lp.connect(g);
+    g.connect(masterGain);
+    o.start(when);
+    o.stop(when + 0.3);
+  }
+
+  /* 主旋律：三角波 + 高八度泛音，带一点回声 */
+  /* 主旋律：八音盒音色（基频 + 两个泛音），带一点回声，明亮清脆 */
+  function playChime(f, when, vol) {
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(vol, when + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.46);
+    g.connect(masterGain);
+    if (echoSend) { g.connect(echoSend); }
+    var overtones = [[1, 1], [2, 0.30], [3.01, 0.11]];
+    for (var i = 0; i < overtones.length; i++) {
+      var o = actx.createOscillator();
+      var og = actx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f * overtones[i][0], when);
+      og.gain.value = overtones[i][1];
+      o.connect(og);
+      og.connect(g);
+      o.start(when);
+      o.stop(when + 0.5);
+    }
+  }
+
+  /* 轻沙锤 / 高频 hi-hat */
+  function playShaker(when, vol) {
+    if (!noiseBuf) return;
+    var src = actx.createBufferSource();
+    src.buffer = noiseBuf;
+    var hp = actx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.value = 6800;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(vol, when);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(masterGain);
+    src.start(when);
+    src.stop(when + 0.07);
+  }
+
+  /* 底鼓：一下一下的节日心跳 */
+  function playKick(when) {
+    var o = actx.createOscillator();
+    var g = actx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(150, when);
+    o.frequency.exponentialRampToValueAtTime(52, when + 0.13);
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.10, when + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.28);
+    o.connect(g);
+    g.connect(masterGain);
+    o.start(when);
+    o.stop(when + 0.3);
+  }
+
+  /* 拍手：二、四拍的轻响，让节奏更欢快 */
+  function playClap(when) {
+    if (!noiseBuf) return;
+    var src = actx.createBufferSource();
+    src.buffer = noiseBuf;
+    var bp = actx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = 1900;
+    bp.Q.value = 0.9;
+    var g = actx.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.048, when + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.13);
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(masterGain);
+    src.start(when);
+    src.stop(when + 0.15);
+  }
+
+  function playBell(f, when) {
+    var o = actx.createOscillator();
+    var g = actx.createGain();
+    o.type = "sine";
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(0.024, when + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 2.0);
+    o.connect(g);
+    g.connect(masterGain);
+    if (echoSend) { g.connect(echoSend); }
+    o.start(when);
+    o.stop(when + 2.1);
+  }
+
+  function scheduleStep(idx, when) {
+    var chord = CHORDS[Math.floor(idx / 8) % CHORDS.length];
+    var pos = idx % 8;
+    if (pos === 0) { playPad(chord, when, BEAT * 4 + 0.18); }
+    if (pos === 0 || pos === 4) { playKick(when); }
+    if (pos === 2 || pos === 6) { playClap(when); }
+    playShaker(when, pos % 2 === 0 ? 0.010 : 0.006);
+    if (pos % 2 === 0) { playBass(chord.bass, when); }
+    if (chord.melody[pos]) { playChime(chord.melody[pos], when, 0.055); }
+    if (pos % 2 === 1) { playPluck(chord.notes[Math.floor(idx / 2) % 3], when, 0.011); }
+    if (idx % 32 === 0) { playBell(1046.50, when); }
+  }
+
+  function musicScheduler() {
+    if (!actx || !masterGain) return;
+    while (nextStepTime < actx.currentTime + 0.35) {
+      scheduleStep(stepIndex, nextStepTime);
+      stepIndex += 1;
+      nextStepTime += STEP;
+    }
+  }
+
+  function startMusic() {
+    if (!ensureAudio()) return;
+    buildMusicBus();
+    if (!masterGain) return;
+    if (actx.state === "suspended") { actx.resume(); }
+    var now = actx.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+    masterGain.gain.linearRampToValueAtTime(musicVolume(), now + 1.8);
+    if (!musicTimer) {
+      nextStepTime = Math.max(nextStepTime, now + 0.2);
+      musicTimer = window.setInterval(musicScheduler, 90);
+    }
+    musicScheduler();
+  }
+
+  function stopMusic() {
+    if (musicTimer) { window.clearInterval(musicTimer); musicTimer = null; }
+    if (masterGain && actx) {
+      var now = actx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+      masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.7);
+    }
+  }
+
+  function setSoundUI(on) {
+    soundBtn.textContent = on ? "♫ 关闭音乐" : "♫ 开启音乐";
+    soundBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    volWrap.hidden = !on;
+  }
+
   soundBtn.addEventListener("click", function () {
     soundOn = !soundOn;
+    soundBtn.classList.remove("attract");
     if (soundOn) {
-      ensureAudio();
-      if (actx && actx.state === "suspended") actx.resume();
-      if (!actx) {
+      if (!ensureAudio()) {
         soundOn = false;
         toast("这台设备暂时不支持网页声音");
         return;
       }
-      soundBtn.textContent = "关闭声音";
-      soundBtn.setAttribute("aria-pressed", "true");
+      startMusic();
       chime();
     } else {
-      soundBtn.textContent = "开启声音";
-      soundBtn.setAttribute("aria-pressed", "false");
+      stopMusic();
+    }
+    setSoundUI(soundOn);
+  });
+
+  volEl.addEventListener("input", function () {
+    if (!masterGain || !actx) return;
+    masterGain.gain.cancelScheduledValues(actx.currentTime);
+    masterGain.gain.setTargetAtTime(musicVolume(), actx.currentTime, 0.08);
+  });
+
+  /* 切到后台时安静下来，回来继续 */
+  document.addEventListener("visibilitychange", function () {
+    if (!actx || !soundOn) return;
+    if (document.hidden) {
+      if (actx.state === "running") { actx.suspend(); }
+    } else if (actx.state === "suspended") {
+      actx.resume();
     }
   });
+
+  /* 默认开启音乐：能自动播放就直接响，被浏览器拦住时点一下页面就响 */
+  function onFirstGesture(e) {
+    var target = e && e.target;
+    var onButton = !!(target && target.closest && target.closest("#soundBtn"));
+    document.removeEventListener("pointerdown", onFirstGesture, true);
+    document.removeEventListener("touchstart", onFirstGesture, true);
+    document.removeEventListener("keydown", onFirstGesture, true);
+    if (onButton || !actx) { return; }
+    if (!soundOn) { soundOn = true; setSoundUI(true); }
+    if (actx.state === "suspended") { actx.resume(); }
+    startMusic();
+    soundBtn.classList.remove("attract");
+  }
+
+  function bootMusic() {
+    soundOn = true;
+    setSoundUI(true);
+    if (!ensureAudio()) {
+      soundOn = false;
+      setSoundUI(false);
+      soundBtn.textContent = "♫ 无声音设备";
+      return;
+    }
+    startMusic();
+    window.setTimeout(function () {
+      if (actx && actx.state === "running") {
+        document.removeEventListener("pointerdown", onFirstGesture, true);
+        document.removeEventListener("touchstart", onFirstGesture, true);
+        document.removeEventListener("keydown", onFirstGesture, true);
+      } else {
+        soundOn = false;
+        setSoundUI(false);
+        soundBtn.classList.add("attract");
+        toast("音乐已就绪 · 点一下页面任意处就会响起");
+      }
+    }, 700);
+  }
+
+  document.addEventListener("pointerdown", onFirstGesture, true);
+  document.addEventListener("touchstart", onFirstGesture, true);
+  document.addEventListener("keydown", onFirstGesture, true);
 
   /* ===== 提示条 ===== */
   var toastEl = document.getElementById("toast");
@@ -874,31 +1273,13 @@
   var saved = readWish();
   if (saved) renderWish(saved);
 
-  /* ===== 分享 ===== */
-  var shareBtn = document.getElementById("shareBtn");
-  shareBtn.addEventListener("click", function () {
-    var url = window.location.href;
-    if (navigator.share) {
-      navigator.share({ title: document.title, text: "让 " + prevYear + " 的光，落进 " + curYear + " 的夜", url: url })
-        .catch(function () { copyLink(url); });
-    } else {
-      copyLink(url);
-    }
-  });
-
-  function copyLink(url) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { toast("链接已复制，去分享这个夜晚"); })
-        .catch(function () { toast("复制被浏览器拦下了，手动复制地址栏吧"); });
-    } else {
-      toast("手动复制地址栏链接即可分享");
-    }
-  }
+  /* ===== 主页入口在 HTML 里直接用 <a> 实现，无需脚本 ===== */
 
   /* ===== 启动 ===== */
   resize();
   updateBar();
   tick();
+  bootMusic();
   window.requestAnimationFrame(frame);
   window.setTimeout(function () { launch(W * 0.5, H * 0.2, 190, true); }, 700);
   window.setTimeout(function () { launch(W * 0.3, H * 0.28, 300); }, 1400);
